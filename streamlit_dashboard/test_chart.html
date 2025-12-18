@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lightweight Charts Test</title>
+    <script src="lightweight-charts.standalone.production.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
+            background-color: #1b1b1b;
+            color: #d1d4dc;
+        }
+        #chart-container {
+            width: 800px; /* Explicit width for test */
+            height: 500px;
+            border: 2px solid green; /* Clear border for test */
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="chart-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const chartContainer = document.getElementById('chart-container');
+                if (!chartContainer) {
+                    console.error("Chart container not found!");
+                    return;
+                }
+
+                const chart = LightweightCharts.createChart(chartContainer, {
+                    width: chartContainer.clientWidth,
+                    height: 500,
+                    layout: {
+                        background: { type: 'solid', color: '#1b1b1b' },
+                        textColor: '#d1d4dc',
+                    },
+                    grid: {
+                        vertLines: { color: '#2a2e39' },
+                        horzLines: { color: '#2a2e39' },
+                    },
+                    timeScale: {
+                        timeVisible: true,
+                        secondsVisible: false,
+                    },
+                    watermark: {
+                        visible: true,
+                        fontSize: 24,
+                        horzAlign: 'left',
+                        vertAlign: 'top',
+                        color: 'rgba(255, 255, 255, 0.2)',
+                        text: 'Standalone Test Chart',
+                    },
+                });
+                console.dir(chart); // Keep console.dir for inspection
+
+                const candlestickSeries = chart.addSeries(LightweightCharts.CandlestickSeries, {
+                    upColor: '#26a69a',
+                    downColor: '#ef5350',
+                    borderDownColor: '#ef5350',
+                    borderUpColor: '#26a69a',
+                    wickDownColor: '#ef5350',
+                    wickUpColor: '#26a69a',
+                });
+
+                // Hardcoded sample data (Unix timestamps in seconds)
+                const sampleData = [
+                    { time: 1672531200, open: 10, high: 10.62, low: 9.49, close: 10.3 },
+                    { time: 1672617600, open: 10.3, high: 10.7, low: 9.8, close: 10.1 },
+                    { time: 1672704000, open: 10.1, high: 10.9, low: 10.0, close: 10.8 },
+                    { time: 1672790400, open: 10.8, high: 11.2, low: 10.5, close: 11.0 },
+                    { time: 1672876800, open: 11.0, high: 11.5, low: 10.7, close: 11.3 },
+                ];
+                candlestickSeries.setData(sampleData);
+
+                // Hardcoded sample markers (Unix timestamps in seconds)
+                const sampleMarkers = [
+                    { time: 1672617600, position: 'belowBar', color: 'blue', shape: 'arrowUp', text: 'Buy' },
+                    { time: 1672790400, position: 'aboveBar', color: 'red', shape: 'arrowDown', text: 'Sell' }
+                ];
+                LightweightCharts.createSeriesMarkers(candlestickSeries, sampleMarkers); // New API call
+
+                chart.timeScale().fitContent();
+
+                new ResizeObserver(entries => {
+                    if (entries.length === 0 || entries[0].target !== chartContainer) {
+                        return;
+                    }
+                    chart.applyOptions({ width: entries[0].contentRect.width });
+                }).observe(chartContainer);
+
+            } catch (e) {
+                console.error("Error in standalone test chart:", e);
+            }
+        });
+    </script>
+</body>
+</html>

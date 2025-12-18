@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CDN Load Test</title>
+    <script src="lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+    <h1>Lightweight Charts CDN Load Test</h1>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("DOMContentLoaded fired.");
+            if (typeof LightweightCharts !== 'undefined') {
+                console.log("LightweightCharts is defined!", LightweightCharts);
+            } else {
+                console.error("LightweightCharts is NOT defined!");
+            }
+        });
+    </script>
+</body>
+</html>
